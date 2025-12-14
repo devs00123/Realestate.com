@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Real Estate</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-header">
+        <div class="container">
+            <h1>🏠 Admin Dashboard</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn-view-site">View Website</a>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="container">
+            <div class="dashboard-section">
+                <h2>Add New Property</h2>
+                <form id="propertyForm" class="property-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Property Title *</label>
+                            <input type="text" id="title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Property Type *</label>
+                            <select id="type" name="type" required>
+                                <option value="">Select Type</option>
+                                <option value="house">House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="villa">Villa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Price ($) *</label>
+                            <input type="number" id="price" name="price" required min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bedrooms">Bedrooms *</label>
+                            <input type="number" id="bedrooms" name="bedrooms" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="bathrooms">Bathrooms *</label>
+                            <input type="number" id="bathrooms" name="bathrooms" required min="1" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area (sqft) *</label>
+                            <input type="number" id="area" name="area" required min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Image URL or Emoji (optional)</label>
+                        <input type="text" id="image" name="image" placeholder="https://example.com/image.jpg or 🏠">
+                        <small>Enter an image URL (http:// or https://) or an emoji to represent the property</small>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Add Property</button>
+                    <p id="success-message" class="success-message"></p>
+                    <p id="error-message" class="error-message"></p>
+                </form>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Manage Properties</h2>
+                <div id="properties-list" class="properties-list">
+                    <!-- Properties will be listed here -->
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Add New Testimonial</h2>
+                <form id="testimonialForm" class="property-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="testimonial-name">Client Name *</label>
+                            <input type="text" id="testimonial-name" name="testimonial-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonial-role">Client Role *</label>
+                            <input type="text" id="testimonial-role" name="testimonial-role" placeholder="e.g., Home Buyer, Property Seller" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="testimonial-rating">Rating (1-5) *</label>
+                            <select id="testimonial-rating" name="testimonial-rating" required>
+                                <option value="5">★★★★★ (5 Stars)</option>
+                                <option value="4">★★★★☆ (4 Stars)</option>
+                                <option value="3">★★★☆☆ (3 Stars)</option>
+                                <option value="2">★★☆☆☆ (2 Stars)</option>
+                                <option value="1">★☆☆☆☆ (1 Star)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonial-initials">Avatar Initials (optional)</label>
+                            <input type="text" id="testimonial-initials" name="testimonial-initials" placeholder="e.g., JD" maxlength="2">
+                            <small>Leave empty to auto-generate from name</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="testimonial-text">Testimonial Text *</label>
+                        <textarea id="testimonial-text" name="testimonial-text" rows="4" required placeholder="Enter the client's testimonial..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Add Testimonial</button>
+                    <p id="testimonial-success-message" class="success-message"></p>
+                    <p id="testimonial-error-message" class="error-message"></p>
+                </form>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Manage Testimonials</h2>
+                <div id="testimonials-list" class="properties-list">
+                    <!-- Testimonials will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
+
